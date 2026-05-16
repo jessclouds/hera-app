@@ -1,0 +1,1 @@
+Hera logo assets generated from the provided Hera_Logo.png. Design is unchanged; files are resized PNG versions for app use. Use icon.png for Expo iOS icon, splash-logo.png for splash/login branding, and hera-logo-2048.png or hera-logo-4096.png for high-resolution brand usage.

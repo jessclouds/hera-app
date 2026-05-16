@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hera — Redirecting</title>
+  </head>
+  <body>
+    <script>
+      var path = window.location.pathname;
+      var segments = path.split("/").filter(Boolean);
+      var projectBase = segments.length > 1 ? "/" + segments[0] + "/" : "/";
+      window.location.replace(projectBase + "?redirect=" + encodeURIComponent(path));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Hera",
+    "slug": "hera",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/branding/icon.png",
+    "scheme": "hera",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "icon": "./assets/branding/icon.png",
+      "bundleIdentifier": "com.hera.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Hera uses the microphone only when you choose to record a private voice journal note.",
+        "NSFaceIDUsageDescription": "Hera can use Face ID to protect your private journal when you enable journal lock.",
+        "NSLocationWhenInUseUsageDescription": "Hera uses your approximate location only with permission to show nearby mothers and meetups while hiding exact location by default.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.hera.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#fff1f5",
+        "foregroundImage": "./assets/branding/adaptive-icon.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/branding/favicon.png"
+    },
+    "notification": {
+      "icon": "./assets/branding/icon.png",
+      "color": "#C86B7B",
+      "iosDisplayInForeground": true,
+      "androidMode": "default",
+      "androidCollapsedTitle": "Hera"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/branding/icon.png",
+          "color": "#C86B7B",
+          "defaultChannel": "hera-reminders"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#fff9f3",
+          "image": "./assets/branding/splash-logo.png",
+          "imageWidth": 180,
+          "android": {
+            "image": "./assets/branding/splash-logo.png",
+            "imageWidth": 180,
+            "backgroundColor": "#fff9f3"
+          },
+          "ios": {
+            "image": "./assets/branding/splash-logo.png",
+            "imageWidth": 180,
+            "backgroundColor": "#fff9f3"
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-audio"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "04840632-684e-48cd-a56d-86c8fda92d74"
+      }
+    }
+  }
+}

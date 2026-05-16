@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="../brand/hera-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#fff1f5" />
+    <title>Hera — Postpartum Support Prototype</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="ambient ambient-three"></div>
+
+    <div class="prototype-shell" aria-label="Hera mobile app prototype">
+      <aside class="prototype-notes" aria-label="Prototype guide">
+        <div class="brand-lockup large-only">
+          <img class="prototype-brand-logo" src="../brand/hera-logo-transparent.png" alt="Hera" />
+          <div>
+            <strong>Hera</strong>
+            <small>Interactive postpartum support prototype</small>
+          </div>
+        </div>
+        <p class="large-only">
+          This prototype is intentionally soft, feminine, and wellness-oriented. It is a static front-end demo with localStorage persistence.
+        </p>
+        <div class="large-only note-card">
+          <strong>Try these flows:</strong>
+          <span>Daily mood check-in</span>
+          <span>EPDS-style screening</span>
+          <span>Anonymous community post</span>
+          <span>Mentor matching</span>
+          <span>RSVP to a meetup</span>
+        </div>
+      </aside>
+
+      <section class="phone" aria-label="Hera phone screen">
+        <header class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="status-icons">●●● 5G ◐</span>
+        </header>
+
+        <header class="app-header">
+          <button class="icon-btn" id="privacyButton" aria-label="Privacy settings">🔒</button>
+          <div class="brand-lockup compact">
+            <img class="prototype-brand-logo compact-logo" src="../brand/hera-logo-transparent.png" alt="Hera" />
+            <div>
+              <strong>Hera</strong>
+              <small id="headerSubtitle">A softer place to feel supported</small>
+            </div>
+          </div>
+          <button class="icon-btn" id="notificationButton" aria-label="Notifications">🔔</button>
+        </header>
+
+        <main id="app" class="app-scroll" tabindex="-1"></main>
+
+        <button class="support-fab" id="supportFab" aria-label="Open support actions">
+          <span>♡</span>
+          Need support?
+        </button>
+
+        <nav class="bottom-nav" aria-label="Primary navigation">
+          <button class="nav-item active" data-tab="care" aria-label="Care tab">
+            <span>♡</span>
+            <small>Care</small>
+          </button>
+          <button class="nav-item" data-tab="circle" aria-label="Circle tab">
+            <span>☁</span>
+            <small>Circle</small>
+          </button>
+          <button class="nav-item" data-tab="nearby" aria-label="Nearby tab">
+            <span>✦</span>
+            <small>Nearby</small>
+          </button>
+        </nav>
+      </section>
+    </div>
+
+    <div id="modalRoot" aria-live="polite"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

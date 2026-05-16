@@ -1,0 +1,284 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatHeart {
+  0%,
+  100% {
+    transform: translateY(0) rotate(45deg);
+  }
+  50% {
+    transform: translateY(-22px) rotate(45deg);
+  }
+}
+
+@keyframes cardPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes cardSlide {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translateX(-8px);
+    opacity: 1;
+  }
+}
+
+@keyframes sliderMove {
+  0%,
+  100% {
+    left: 10%;
+  }
+  35% {
+    left: 58%;
+  }
+  70% {
+    left: 80%;
+  }
+}
+
+@keyframes moodSwap {
+  0%,
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes toastIn {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  70%,
+  88% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes countSwap {
+  0% {
+    content: "1/10";
+  }
+  12% {
+    content: "2/10";
+  }
+  24% {
+    content: "4/10";
+  }
+  40% {
+    content: "6/10";
+  }
+  58% {
+    content: "8/10";
+  }
+  72%,
+  100% {
+    content: "10/10";
+  }
+}
+
+@keyframes progressGrow {
+  0% {
+    width: 10%;
+  }
+  72%,
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes resultReveal {
+  0%,
+  58%,
+  100% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  70%,
+  92% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes postAppear {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  24%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes reactionAppear {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  44%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aloneReveal {
+  0%,
+  58%,
+  100% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  72%,
+  90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mentorSlide {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  34%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scoreAppear {
+  0%,
+  48%,
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  60%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes eventAppear {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  34%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checklistAppear {
+  0%,
+  52%,
+  100% {
+    opacity: 0;
+  }
+  66%,
+  92% {
+    opacity: 1;
+  }
+}
+
+@keyframes heroIllustrationFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes softOrbDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes miniProgressPulse {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,32 @@
+export const colors = {
+  blush50: "#fff9f3",
+  blush100: "#fff1f5",
+  blush200: "#ffe6ef",
+  rose300: "#f8afc0",
+  rose400: "#f58ba8",
+  rose500: "#df6687",
+  rose700: "#b84a62",
+  lavender: "#dcc9ff",
+  lavenderSoft: "#f2ecff",
+  peach: "#ffd7c2",
+  cream: "#fffaf4",
+  sage: "#a9cbb7",
+  honey: "#e8c985",
+  cocoa: "#3e2a32",
+  mauve: "#8c6874",
+  line: "rgba(201, 136, 138, 0.2)",
+  white: "rgba(255,255,255,0.88)",
+  danger: "#963e55",
+  success: "#4e735c",
+  inkSoft: "rgba(62,42,50,0.68)",
+};
+
+export const gradients = {
+  app: [colors.blush50, colors.blush100, "#f8edf8"],
+  hero: [colors.blush100, colors.cream],
+  primary: [colors.rose400, colors.rose500],
+  roseLavender: [colors.rose400, colors.lavender],
+  calm: [colors.lavenderSoft, colors.cream],
+  peachCream: [colors.peach, colors.blush100],
+  safe: ["rgba(169,203,183,0.32)", colors.cream],
+} as const;
