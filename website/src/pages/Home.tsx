@@ -1,6 +1,5 @@
 import type { RoutePath } from "../content/siteContent";
 import { siteContent } from "../content/siteContent";
-import { HeraLogo } from "../components/brand/HeraLogo";
 import { ReadMoreCards } from "../components/recognition/ReadMoreCards";
 import { BroughtToYou } from "../components/sections/BroughtToYou";
 import { HomeDemoPreview } from "../components/sections/HomeDemoPreview";
@@ -22,8 +21,6 @@ export function Home({ navigate }: PageProps) {
         <AnimatedBackground />
         <div className="shell hero-grid">
           <div className="hero-copy reveal">
-            <HeraLogo className="hero-logo" />
-            <p className="eyebrow">{hero.eyebrow}</p>
             <h1 aria-label={hero.headline}>
               {hero.headlineParts.map((part, index) => (
                 <span key={part}>

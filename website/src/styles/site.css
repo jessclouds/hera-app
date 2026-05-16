@@ -449,6 +449,7 @@ p {
 }
 
 .hero-illustration-card img {
+  --hero-illustration-shift: clamp(8px, 1.2vw, 16px);
   position: relative;
   z-index: 2;
   width: 100%;
@@ -595,6 +596,10 @@ p {
   max-width: 100%;
   max-height: 54px;
   object-fit: contain;
+}
+
+.faculty-logo--medicine img {
+  max-height: 68px;
 }
 
 .faculty-logo span {

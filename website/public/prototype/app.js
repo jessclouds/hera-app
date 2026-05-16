@@ -10,6 +10,10 @@ const modalRoot = document.getElementById("modalRoot");
 const toastEl = document.getElementById("toast");
 const headerSubtitle = document.getElementById("headerSubtitle");
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
 const moodOptions = [
   {
     label: "Numb",
@@ -481,14 +485,35 @@ function showToast(message) {
   showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 2300);
 }
 
+function normalizePrototypeButtons(root = document) {
+  root.querySelectorAll("button:not([type])").forEach((button) => {
+    button.type = "button";
+  });
+}
+
+function syncMoodTagButtons() {
+  app.querySelectorAll("[data-action='toggle-mood-tag']").forEach((button) => {
+    button.classList.toggle("selected", state.selectedMoodTags.includes(button.dataset.tag));
+  });
+}
+
+function toggleMoodTag(tag) {
+  state.selectedMoodTags = state.selectedMoodTags.includes(tag)
+    ? state.selectedMoodTags.filter(item => item !== tag)
+    : [...state.selectedMoodTags, tag];
+  saveState();
+  syncMoodTagButtons();
+}
+
 function setTab(tab) {
   state.activeTab = tab;
   saveState();
-  renderApp();
+  renderApp({ preserveScroll: false });
 }
 
 function renderApp(options = {}) {
   const previousScrollTop = app.scrollTop;
+  const shouldPreserveScroll = options.preserveScroll !== false;
   document.querySelectorAll(".nav-item").forEach((item) => {
     item.classList.toggle("active", item.dataset.tab === state.activeTab);
   });
@@ -504,8 +529,10 @@ function renderApp(options = {}) {
   if (state.activeTab === "circle") app.innerHTML = renderCircleScreen();
   if (state.activeTab === "nearby") app.innerHTML = renderNearbyScreen();
 
+  normalizePrototypeButtons(app);
+
   requestAnimationFrame(() => {
-    app.scrollTop = options.preserveScroll ? previousScrollTop : 0;
+    app.scrollTop = shouldPreserveScroll ? previousScrollTop : 0;
   });
 }
 
@@ -975,6 +1002,7 @@ function openModal(html, options = {}) {
       </section>
     </div>
   `;
+  normalizePrototypeButtons(modalRoot);
   if (options.preserveScroll) {
     requestAnimationFrame(() => {
       const panel = modalRoot.querySelector(".modal-panel");
@@ -991,6 +1019,7 @@ function openBottomSheet(html) {
       </section>
     </div>
   `;
+  normalizePrototypeButtons(modalRoot);
 }
 
 function closeModal() {
@@ -1523,6 +1552,7 @@ function generateReframe() {
     </article>
   `;
   document.getElementById("reframeOutput").innerHTML = output;
+  normalizePrototypeButtons(document.getElementById("reframeOutput"));
 }
 
 function openSleepModal() {
@@ -1546,7 +1576,9 @@ function showSleepTip(tip) {
     rest: "If sleep is not possible, try horizontal rest: eyes closed, one hand on chest, no productivity. Rest still counts.",
     script: "Try: I am running on empty. Can you take the next feed / bottle wash / 30-minute baby shift so I can recover?"
   };
-  document.getElementById("sleepTip").innerHTML = `<span class="kicker">${tip === "night" ? "Night feed" : tip === "rest" ? "Rest" : "Help script"}</span><p>${copy[tip]}</p><div class="btn-row"><button class="btn secondary" data-action="open-tool" data-tool="breathing">Start breathing</button><button class="btn secondary" data-action="open-tool" data-tool="journal">Save note</button></div>`;
+  const sleepTipEl = document.getElementById("sleepTip");
+  sleepTipEl.innerHTML = `<span class="kicker">${tip === "night" ? "Night feed" : tip === "rest" ? "Rest" : "Help script"}</span><p>${copy[tip]}</p><div class="btn-row"><button class="btn secondary" data-action="open-tool" data-tool="breathing">Start breathing</button><button class="btn secondary" data-action="open-tool" data-tool="journal">Save note</button></div>`;
+  normalizePrototypeButtons(sleepTipEl);
 }
 
 function openHelplinesModal() {
@@ -1856,7 +1888,7 @@ function resetDemo() {
   localStorage.removeItem(STORE_KEY);
   state = defaultState();
   closeModal();
-  renderApp();
+  renderApp({ preserveScroll: false });
   openOnboarding();
   showToast("Demo reset.");
 }
@@ -1873,7 +1905,7 @@ function saveMoodCheckin() {
   });
   state.selectedMoodTags = [];
   saveState();
-  renderApp({ preserveScroll: true });
+  syncMoodTagButtons();
   showToast("Mood check-in saved privately.");
 }
 
@@ -1922,6 +1954,8 @@ function fakeCall(label) {
 function handleClick(event) {
   const nav = event.target.closest(".nav-item");
   if (nav?.dataset.tab) {
+    event.preventDefault();
+    event.stopPropagation();
     setTab(nav.dataset.tab);
     return;
   }
@@ -1929,6 +1963,7 @@ function handleClick(event) {
   const actionEl = event.target.closest("[data-action]");
   if (!actionEl) return;
   event.preventDefault();
+  event.stopPropagation();
 
   if (actionEl.classList.contains("modal-backdrop") && event.target !== actionEl) {
     return;
@@ -1945,12 +1980,7 @@ function handleClick(event) {
   if (action === "open-tool") openTool(actionEl.dataset.tool);
   if (action === "save-mood") saveMoodCheckin();
   if (action === "toggle-mood-tag") {
-    const tag = actionEl.dataset.tag;
-    state.selectedMoodTags = state.selectedMoodTags.includes(tag)
-      ? state.selectedMoodTags.filter(item => item !== tag)
-      : [...state.selectedMoodTags, tag];
-    saveState();
-    renderApp({ preserveScroll: true });
+    toggleMoodTag(actionEl.dataset.tag);
   }
   if (action === "open-insights") openInsightsModal();
   if (action === "open-epds") openEPDS();
@@ -2295,13 +2325,24 @@ function handleChange(event) {
 }
 
 document.addEventListener("click", handleClick);
+document.addEventListener("submit", (event) => event.preventDefault());
 document.addEventListener("input", handleInput);
 document.addEventListener("change", handleChange);
-document.getElementById("supportFab").addEventListener("click", openSupportSheet);
-document.getElementById("privacyButton").addEventListener("click", openPrivacyModal);
-document.getElementById("notificationButton").addEventListener("click", openNotificationsModal);
+document.getElementById("supportFab").addEventListener("click", (event) => {
+  event.preventDefault();
+  openSupportSheet();
+});
+document.getElementById("privacyButton").addEventListener("click", (event) => {
+  event.preventDefault();
+  openPrivacyModal();
+});
+document.getElementById("notificationButton").addEventListener("click", (event) => {
+  event.preventDefault();
+  openNotificationsModal();
+});
 
-renderApp();
+normalizePrototypeButtons(document);
+renderApp({ preserveScroll: false });
 if (!state.onboardingComplete) {
   setTimeout(openOnboarding, 250);
 }

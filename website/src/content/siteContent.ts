@@ -14,7 +14,7 @@ export const siteContent = {
     name: "Hera",
     logo: "/brand/hera-logo-transparent.png",
     preferredLogo: "/brand/hera-logo-transparent.png",
-    icon: "/brand/hera-icon.png",
+    icon: "/favicon.png",
     email: "heraformothers@gmail.com",
   },
   nav: [
@@ -24,7 +24,6 @@ export const siteContent = {
   ] satisfies Array<{ label: string; path: RoutePath }>,
   home: {
     hero: {
-      eyebrow: "Hera for mothers",
       headline: "Your postpartum companion, right in your pocket.",
       headlineParts: ["Your postpartum companion,", "right in your pocket."],
       subheadline:
@@ -118,8 +117,7 @@ export const siteContent = {
         id: "screening",
         title: "EPDS-style wellbeing screening",
         shortTitle: "Screening",
-        value:
-          "EPDS is a short postnatal depression screening questionnaire. Hera uses an EPDS-style flow for private reflection and supportive, non-diagnostic next steps.",
+        value: "A short postnatal depression screening flow with supportive, non-diagnostic next steps.",
         videoSrc: "/demo/epds-screening.mp4",
       },
       {

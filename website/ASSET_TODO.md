@@ -26,7 +26,7 @@ Use official/provided files only if permitted by the relevant brand usage rules.
 The website currently uses:
 
 - `website/public/brand/hera-logo-transparent.png`
-- `website/public/brand/hera-icon.png` for the browser favicon
+- `website/public/favicon.png` for the browser favicon
  
 This transparent PNG has now been generated from the original Hera PNG. Replace it only with a cleaner official transparent export if available.
 

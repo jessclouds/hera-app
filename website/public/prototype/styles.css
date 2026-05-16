@@ -289,6 +289,7 @@ textarea {
   height: calc(100% - 160px);
   padding: 8px 18px 110px;
   overflow-y: auto;
+  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -367,6 +368,9 @@ textarea {
 .screen {
   display: grid;
   gap: 16px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   animation: fadeSlide .32s var(--ease);
 }
 
@@ -1061,6 +1065,75 @@ input[type="range"]::-moz-range-thumb {
   margin: 0;
   color: var(--mauve);
   line-height: 1.45;
+}
+
+.care-screen,
+.care-screen > *,
+.care-screen .hero-card,
+.care-screen .soft-card,
+.care-screen .mood-card,
+.care-screen .insight-card,
+.care-screen .notice-card,
+.care-screen .tool-grid,
+.care-screen .flower-chart,
+.care-screen .progress-wrap,
+.care-screen .slider-wrap,
+.care-screen input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.care-screen {
+  overflow-x: clip;
+}
+
+.care-screen .card-row,
+.care-screen .mood-label {
+  min-width: 0;
+}
+
+.care-screen .card-row > div,
+.care-screen .mood-label > div {
+  min-width: 0;
+}
+
+.care-screen .pill {
+  flex: 0 1 auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.care-screen .btn-row.stretch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.care-screen .btn-row.stretch > .btn {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 10px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.care-screen .tool-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.care-screen .tool-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.care-screen .screen-title,
+.care-screen p,
+.care-screen small,
+.care-screen strong {
+  overflow-wrap: break-word;
 }
 
 .modal-backdrop {
